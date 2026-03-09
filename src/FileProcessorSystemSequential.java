@@ -11,7 +11,7 @@ import java.util.stream.Stream;
 
 public class FileProcessorSystemSequential {
     public static void main() throws IOException {
-        int noOfFiles = 300;
+        int noOfFiles = 1000;
         String dirName = "generated-files";
 
         FileGenerator fileGenerator = new FileGenerator(noOfFiles, dirName);

@@ -25,6 +25,12 @@ public record FileGenerator(int noOfFiles, String dirName) {
                 Files.setLastModifiedTime(file, time);
 
                 writer.write("Created Time: " + customDateTimeFormatter.getFormattedDateTime(time.toInstant()));
+                writer.newLine();
+
+                for (int j = 0; j < 10000; j++) {
+                    writer.write("Line " + j);
+                    writer.newLine();
+                }
             }
         }
 
