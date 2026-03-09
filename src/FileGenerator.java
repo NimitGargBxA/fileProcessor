@@ -14,6 +14,7 @@ public record FileGenerator(int noOfFiles, String dirName) {
         }
 
         Instant baseTime = Instant.now();
+        CustomDateTimeFormatter customDateTimeFormatter = new CustomDateTimeFormatter();
 
         for (int i = 1; i <= noOfFiles; i++) {
             Path file = directory.resolve("file" + i + ".txt");
@@ -23,7 +24,7 @@ public record FileGenerator(int noOfFiles, String dirName) {
                 FileTime time = FileTime.from(baseTime.plusSeconds(i));
                 Files.setLastModifiedTime(file, time);
 
-                writer.write("Created Time: " + time);
+                writer.write("Created Time: " + customDateTimeFormatter.getFormattedDateTime(time.toInstant()));
             }
         }
 
